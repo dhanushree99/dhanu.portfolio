@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S Dhanushree | Glassmorphism Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.18);
+      --text: #e6e6eb;
+      --muted: #a1a1b3;
+      --accent: #6cf2c2;
+      --shadow: rgba(0,0,0,0.45);
+    }
+
+    body.light {
+      --bg: #f4f6fb;
+      --glass: rgba(255,255,255,0.75);
+      --border: rgba(183, 39, 142, 0.08);
+      --text: #0f1222;
+      --muted: #3844c5;
+      --accent: #a43c70;
+      --shadow: rgba(0,0,0,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1b2230, var(--bg));
+      color: var(--text);
+      transition: background .4s ease, color .4s ease;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 1100px;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px var(--shadow);
+      padding: 14px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { font-size: 18px; font-weight: 600; }
+    header h1 span { color: var(--accent); }
+
+    nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .toggle { cursor: pointer; margin-left: 20px; }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 120px 6% 80px;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 50px 45px;
+      box-shadow: 0 30px 80px var(--shadow);
+      max-width: 850px;
+      text-align: left;
+    }
+
+    .hero-card h2 {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card h2 span { color: var(--accent); }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--accent), #7fffd4);
+      color:#181111;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* CARDS */
+    h2.section-title {
+      font-size: 32px;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 25px 60px var(--shadow);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all .8s ease;
+    }
+
+    .card.show { opacity: 1; transform: translateY(0); }
+
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+    /* CONTACT */
+    form input, form textarea {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media(max-width: 768px) {
+      .hero-card { padding: 40px 30px; }
+      .hero-card h2 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>S <span>Dhanushree</span></h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <span class="toggle" onclick="toggleTheme()">🌓</span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <h2>Hello, I'm <span>S Dhanushree</span></h2>
+    <p>I am a final-year BTech Computer Science student graduating in 2026, with a strong foundation in full-stack web development, data structures, and AI-powered solutions.</p>
+    <p>I enjoy building scalable, user-centric applications that combine clean design with efficient backend logic. Passionate about problem-solving and continuous learning, I focus on turning innovative ideas into impactful software.</p>
+    <p><strong>Based in Bengaluru, India</strong></p>
+    <a href="#projects" class="btn">View My Work</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="card">
+    <p>Final-year Computer Science undergraduate with hands-on experience in web development, databases, and AI tools. I aim to contribute to meaningful software products while continuously improving my technical and problem-solving skills.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="grid">
+    <div class="card">Python, SQL, HTML, CSS</div>
+    <div class="card">Data Structures & Algorithms</div>
+    <div class="card">MySQL, PHP</div>
+    <div class="card">Machine Learning & AI Tools</div>
+    <div class="card">Linux, Kali Linux</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects Timeline</h2>
+
+  <div class="timeline">
+    <div class="timeline-item left">
+      <div class="timeline-content card">
+        <span class="timeline-date">2023</span>
+        <h3>Ornithopter – Arduino-Based Flapping Wing Aircraft</h3>
+        <p><strong>University Research & Competition Project</strong></p>
+        <p>
+          Designed and built an Arduino-controlled ornithopter inspired by bird and insect flight mechanics. Focused on achieving stability, controlled flapping motion, and efficient aerodynamics using lightweight materials.
+        </p>
+        <p>
+          Programmed servo motors and actuators using Arduino IDE and C++, integrated gyroscope and accelerometer sensors for real-time flight adjustments, and iteratively improved performance through extensive testing.
+        </p>
+        <p><strong>Technologies:</strong> Arduino, C++, Sensors, Servo Motors</p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content card">
+        <span class="timeline-date">2024</span>
+        <h3>Travel Website Development</h3>
+        <p><strong>Personal Full-Stack Web Project</strong></p>
+        <p>
+          Developed a responsive travel website enabling users to explore destinations and make bookings through a dynamic reservation system.
+        </p>
+        <p>
+          Implemented backend logic using PHP and MySQL, integrated Google Maps API for location visualization, enhanced UI with custom CSS, and optimized the site for mobile responsiveness and SEO.
+        </p>
+        <p><strong>Technologies:</strong> HTML, CSS, PHP, MySQL, Google Maps API</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="section-title">Experience</h2>
+  <div class="card">
+    <h3>AR Developer Intern – Untitled NeedleWorks Pvt. Ltd</h3>
+    <p><strong>March 2025 – May 2025 | Bengaluru</strong></p>
+    <p>
+      Worked as an AR Developer Intern focusing on building and optimizing augmented reality features for real-world applications. Contributed to improving image detection accuracy and implementing efficient image capture workflows to enhance overall user experience.
+    </p>
+    <p>
+      Collaborated closely with senior developers and designers to refine UI/UX components, troubleshoot performance issues, and ensure smooth interaction between AR elements and the application interface. Gained hands-on experience working in a professional development environment.
+    </p>
+    <p><strong>Tech Stack:</strong> C#, Swift, Java, AR Development Tools</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="card">
+    <form action="https://formspree.io/f/yourFormID" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="4" placeholder="Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2025 S Dhanushree · Glassmorphism Portfolio
+</footer>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+  }
+
+  const cards = document.querySelectorAll('.card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
